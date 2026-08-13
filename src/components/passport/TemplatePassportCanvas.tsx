@@ -80,10 +80,10 @@ export default function TemplatePassportCanvas({
     const { profile, builderClass, passportId } = passport;
 
     // 2. Draw User Photo into Photo Frame Area (Top Y=285 to Y=725, Height=440, Width=370)
-    const pX = 150;
+    const pX = 160;
     const pY = 300;
-    const pW = 370;
-    const pH = 450;
+    const pW = 380;
+    const pH = 440;
     const pR = 24;
 
     if (photoImage) {
