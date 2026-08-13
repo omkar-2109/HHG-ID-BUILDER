@@ -81,9 +81,9 @@ export default function TemplatePassportCanvas({
 
     // 2. Draw User Photo into Photo Frame Area (Top Y=285 to Y=725, Height=440, Width=370)
     const pX = 150;
-    const pY = 285;
+    const pY = 300;
     const pW = 370;
-    const pH = 440;
+    const pH = 450;
     const pR = 24;
 
     if (photoImage) {
@@ -168,14 +168,33 @@ export default function TemplatePassportCanvas({
       ctx.restore();
     }
 
-    // Passport ID text inside container box at bottom of photo
+    // 2.5 High-Contrast Passport ID Pill Badge (100% visible on any photo/background)
     ctx.save();
-    ctx.font = "bold 20px monospace";
-    ctx.fillStyle = "#00FFFF";
     ctx.textAlign = "center";
+    const pillW = 200;
+    const pillH = 36;
+    const pillX = pX + (pW - pillW) / 2;
+    const pillY = pY + pH - 52;
+
+    ctx.fillStyle = "rgba(4, 12, 24, 0.92)";
+    ctx.strokeStyle = "#00FFFF";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(pillX, pillY, pillW, pillH, 10);
+    } else {
+      ctx.rect(pillX, pillY, pillW, pillH);
+    }
+    ctx.fill();
+    ctx.shadowColor = "#00FFFF";
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+
+    ctx.font = "bold 19px monospace";
+    ctx.fillStyle = "#00FFFF";
     ctx.shadowColor = "#00FFFF";
     ctx.shadowBlur = 8;
-    ctx.fillText(passportId, 335, 692);
+    ctx.fillText(passportId, pX + pW / 2, pillY + 24);
     ctx.restore();
 
     // 3. Right Column Details (STACK, ROLE, FOCUS) - CENTERED IN INNER CREAM BOX AT X=755

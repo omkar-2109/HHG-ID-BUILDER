@@ -55,8 +55,8 @@ export function getRandomBuilderRank(): BuilderRank {
 }
 
 export function generatePassportId(): string {
-  const num = Math.floor(1000 + Math.random() * 9000);
-  return `HH26-${num}`;
+  const randNum = Math.floor(100000 + Math.random() * 900000);
+  return `HH26-${randNum}`;
 }
 
 export function detectTechBadge(role: string, stack: string): string {

@@ -240,7 +240,7 @@ const Hero = ({
 );
 
 // ─── Default Sample Data ──────────────────────────────────────────
-const SAMPLE_PASSPORT: GeneratedPassport = {
+const getSamplePassport = (): GeneratedPassport => ({
   profile: {
     fullName: "Omkar Saroj",
     role: "Full Stack Developer",
@@ -253,13 +253,13 @@ const SAMPLE_PASSPORT: GeneratedPassport = {
   },
   builderClass: { name: "Wave Rider", subtitle: "Building The Next Wave", emoji: "🌊" },
   builderRank: { emoji: "🚀", name: "Shipper", tier: 4 },
-  passportId: "HH26-1042",
+  passportId: generatePassportId(),
   techBadge: "WEB3",
-};
+});
 
 // ─── Main Page ────────────────────────────────────────────────────
 export default function Home() {
-  const [passport, setPassport] = useState<GeneratedPassport>(SAMPLE_PASSPORT);
+  const [passport, setPassport] = useState<GeneratedPassport>(getSamplePassport);
   const [photo, setPhoto] = useState<string | null>(null);
   const [photoScale, setPhotoScale] = useState<number>(1);
   const [photoOffsetX, setPhotoOffsetX] = useState<number>(0);
@@ -272,7 +272,7 @@ export default function Home() {
   }, []);
 
   const handleShowSample = useCallback(() => {
-    setPassport(SAMPLE_PASSPORT);
+    setPassport(getSamplePassport());
     scrollToForm();
   }, [scrollToForm]);
 
