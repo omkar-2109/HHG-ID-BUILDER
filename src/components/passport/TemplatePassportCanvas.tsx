@@ -79,11 +79,11 @@ export default function TemplatePassportCanvas({
 
     const { profile, builderClass, passportId } = passport;
 
-    // 2. Draw User Photo into Photo Frame Area (Top Y=285 to Y=623, Height=338, Width=370)
+    // 2. Draw User Photo into Photo Frame Area (Top Y=285 to Y=725, Height=440, Width=370)
     const pX = 150;
     const pY = 285;
     const pW = 370;
-    const pH = 338;
+    const pH = 440;
     const pR = 24;
 
     if (photoImage) {
@@ -147,7 +147,7 @@ export default function TemplatePassportCanvas({
     } else {
       // Placeholder photo prompt if no photo uploaded
       ctx.save();
-      ctx.fillStyle = "rgba(0, 30, 45, 0.9)";
+      ctx.fillStyle = "rgba(0, 30, 45, 0.95)";
       ctx.beginPath();
       ctx.moveTo(pX + pR, pY);
       ctx.lineTo(pX + pW - pR, pY);
@@ -164,18 +164,18 @@ export default function TemplatePassportCanvas({
       ctx.fillStyle = "rgba(0, 255, 255, 0.7)";
       ctx.textAlign = "center";
       ctx.font = "bold 22px Inter, sans-serif";
-      ctx.fillText("📷 Upload Photo", pX + pW / 2, pY + pH / 2 + 6);
+      ctx.fillText("📷 Upload Photo", pX + pW / 2, pY + pH / 2 - 20);
       ctx.restore();
     }
 
-    // Passport ID text inside green pill overlay at bottom of photo
+    // Passport ID text inside container box at bottom of photo
     ctx.save();
     ctx.font = "bold 20px monospace";
     ctx.fillStyle = "#00FFFF";
     ctx.textAlign = "center";
     ctx.shadowColor = "#00FFFF";
     ctx.shadowBlur = 8;
-    ctx.fillText(passportId, 335, 680);
+    ctx.fillText(passportId, 335, 692);
     ctx.restore();
 
     // 3. Right Column Details (STACK, ROLE, FOCUS) - CENTERED IN INNER CREAM BOX AT X=755
